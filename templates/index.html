@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Automated Resume Parser</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>📄 Automated Resume Parser</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input type="file" name="resume" accept=".pdf" required>
+
+        <br><br>
+
+        <button type="submit">Upload Resume</button>
+
+    </form>
+
+    {% if name %}
+
+    <hr>
+
+    <h2>Resume Details</h2>
+
+    <p><b>👤 Name:</b> {{ name }}</p>
+
+    <p><b>📧 Email:</b> {{ email }}</p>
+
+    <p><b>📱 Phone:</b> {{ phone }}</p>
+
+    <h3>💻 Skills</h3>
+
+    <ul>
+        {% for skill in skills %}
+        <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>📄 Extracted Resume Text</h3>
+
+    <textarea rows="15" cols="70" readonly>{{ text }}</textarea>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
